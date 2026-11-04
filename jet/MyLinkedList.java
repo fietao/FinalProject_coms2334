@@ -38,8 +38,7 @@ public class MyLinkedList <T>{
        return cur.data;
 
     } 
-    public void add(T node){
-    }
+
       public T removeFirst() {
     T saved = head.data;       
       head = head.next;         
@@ -47,7 +46,33 @@ public class MyLinkedList <T>{
     return saved;              
   }
 
+    public void add(T item){
+    if(head == null){
+        addFirst(item);
+        return; }
+    Node test1 = new Node();
+    test1.data = item;
+    Node cur = head;
+    while(cur.next != null){
+        cur = cur.next;
+    }
+    cur.next = test1; size += 1;
+  }
   public void add(int i, T item){
+     if (i == 0) {                    
+          addFirst(item);              
+          return;
+      }
+      Node test1 = new Node();        
+      test1.data = item;
+
+      Node cur = head;
+      for (int k = 0; k < i -1; k++) {    
+          cur = cur.next;
+      }
+      test1.next = cur.next;           // 1. new node grabs the rest first
+      cur.next = test1;                 // 2. then the old arrow points to new node
+      size += 1;
     
   }
 
