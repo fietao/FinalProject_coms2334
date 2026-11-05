@@ -70,10 +70,20 @@ public class MyLinkedList <T>{
       for (int k = 0; k < i -1; k++) {    
           cur = cur.next;
       }
-      test1.next = cur.next;           // 1. new node grabs the rest first
-      cur.next = test1;                 // 2. then the old arrow points to new node
+      test1.next = cur.next;           
+      cur.next = test1;                 
       size += 1;
-    
   }
-
+   public T remove(int i) {
+      if (i == 0) {
+          return removeFirst();         }
+      Node cur = head;
+      for (int k = 0; k < i -1; k++) { 
+          cur = cur.next;              
+      }
+      T saved = cur.next.data;        
+      cur.next = cur.next.next;        
+      size -= 1;
+      return saved;
+  }
 }
