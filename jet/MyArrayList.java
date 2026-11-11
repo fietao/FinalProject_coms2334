@@ -35,8 +35,8 @@ public class MyArrayList<T> {
     	size++;
     }
     
-    public Object remove(int index ) {
-    	Object t = get(index);
+    public T remove(int index ) {
+    	T t = get(index);
     	
     	for (int i = index; i < size - 1; i++) {
     		array[i] = array[i + 1];
@@ -48,8 +48,8 @@ public class MyArrayList<T> {
     	return t;
     }
     
-    public Object get(int index) {
-    	return array[index];
+    public T get(int index) {
+    	return (T) array[index];
     }
     
     public int size() {
