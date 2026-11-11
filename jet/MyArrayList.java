@@ -1,4 +1,3 @@
-import java.util.Arrays;
 
 public class MyArrayList<T> {
     private Object[] array;
@@ -28,22 +27,23 @@ public class MyArrayList<T> {
         	grow();
         }
     	
-    	Object[] tempArray = Arrays.copyOf(array, array.length);
-    	for (int i = index; i < size; i++) {
-    		array[i + 1] = tempArray[i];
+    	for (int i = size; i > index; i--) {
+    		array[i] = array[i - 1];
     	}
     	
     	array[index] = (Object) object;
     	size++;
     }
     
-    public Object remove(int index) {
+    public Object remove(int index ) {
     	Object t = get(index);
     	
-    	Object[] tempArray = Arrays.copyOf(array, array.length);
     	for (int i = index; i < size - 1; i++) {
-    		array[i] = tempArray[i + 1];
+    		array[i] = array[i + 1];
     	}
+		size -= 1;
+		array[size] =null;
+
     	
     	return t;
     }
@@ -53,7 +53,7 @@ public class MyArrayList<T> {
     }
     
     public int size() {
-    	return array.length;
+    	return size;
     }
     
     public void grow() {

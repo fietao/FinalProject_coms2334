@@ -1,0 +1,18 @@
+# Compiled Java
+*.class
+bin/
+out/
+
+# Editor
+.vscode/
+.idea/
+.settings/
+.classpath
+.project
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Markdown stays local (not pushed)
+*.md
