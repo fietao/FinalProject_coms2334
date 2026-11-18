@@ -1,4 +1,4 @@
-public class MyLinkedList <T>{
+public class MyLinkedList<T> extends java.util.AbstractList<T>{
     private class Node{
         private T data;
         private  Node next;
@@ -46,10 +46,10 @@ public class MyLinkedList <T>{
     return saved;              
   }
 
-    public void add(T item){
+    public boolean  add(T item){
     if(head == null){
         addFirst(item);
-        return; }
+        return true; }
     Node test1 = new Node();
     test1.data = item;
     Node cur = head;
@@ -57,6 +57,7 @@ public class MyLinkedList <T>{
         cur = cur.next;
     }
     cur.next = test1; size += 1;
+    return true;
   }
   public void add(int i, T item){
      if (i == 0) {                    
@@ -87,3 +88,32 @@ public class MyLinkedList <T>{
       return saved;
   }
 }
+/* 
+
+  LinkedList: add a tail pointer (insert at the end goes from 100k steps to 1)
+
+  1. Add a field Node tail; next to head.
+  2. Keep tail pointing at the last node. That means updating it in every method that can change the last node:
+
+  ┌──────────────────┬────────────────────────────────────────────────────────────────────────────────────────┐
+  │      Method      │                                      What to add                                       │
+  ├──────────────────┼────────────────────────────────────────────────────────────────────────────────────────┤
+  │ addFirst         │ If the list was empty, tail = the new node too                                         │
+  ├──────────────────┼────────────────────────────────────────────────────────────────────────────────────────┤
+  │ add(T) (line 49) │ Delete the walking loop. Link the new node after tail, then move tail to the new node. │
+  ├──────────────────┼────────────────────────────────────────────────────────────────────────────────────────┤
+  │ add(int, T)      │ If i == size, call add(item) instead of walking.                                       │
+  ├──────────────────┼────────────────────────────────────────────────────────────────────────────────────────┤
+  │ removeFirst      │ If the list is now empty, set tail to null.                                            │
+  ├──────────────────┼────────────────────────────────────────────────────────────────────────────────────────┤
+  │ remove(int)      │ If you removed the last node, set tail to cur, the node before it.                     │
+  └──────────────────┴────────────────────────────────────────────────────────────────────────────────────────┘
+
+  Catch: removing the last node is still slow, because a singly list has no way to step back from tail and has to walk to find the
+  node before it. Only doubly linked lists fix that, and the handout says singly. Put that on your poster as a finding: "a tail
+  pointer speeds up insert-at-end but not delete-at-end."
+
+  Check: rerun MyLinkedListTest. All the outputs should match the comments as before, and add-at-end in TestCases should drop from ms
+  to µs.
+
+  Do one list at a time, run its test, and paste the output. */

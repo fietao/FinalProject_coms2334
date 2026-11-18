@@ -1,5 +1,5 @@
 
-public class MyArrayList<T> {
+public class MyArrayList<T> extends java.util.AbstractList<T>{
     private Object[] array;
     private int size = 0;
 
@@ -7,7 +7,7 @@ public class MyArrayList<T> {
         array = new Object[10];
     }
     
-    public void add(T object) {
+    public boolean add(T object) {
         if (object != null) {
             if (size == array.length) {
             	grow();
@@ -16,6 +16,7 @@ public class MyArrayList<T> {
             array[size] = (Object) object;
             size++;
         }
+		return true;
     }
     
     public void add(int index, T object) {
@@ -27,10 +28,7 @@ public class MyArrayList<T> {
         	grow();
         }
     	
-    	for (int i = size; i > index; i--) {
-    		array[i] = array[i - 1];
-    	}
-    	
+    	System.arraycopy(array, index, array, index + 1, size-index);
     	array[index] = (Object) object;
     	size++;
     }
@@ -38,9 +36,8 @@ public class MyArrayList<T> {
     public T remove(int index ) {
     	T t = get(index);
     	
-    	for (int i = index; i < size - 1; i++) {
-    		array[i] = array[i + 1];
-    	}
+    	
+		System.arraycopy(array, index + 1, array, index , size - index -1);
 		size -= 1;
 		array[size] =null;
 
