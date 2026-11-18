@@ -10,25 +10,43 @@ static long timeInsertBegin(List<Integer> list, int n) {
 
     // 2. Time one insert at index 0
     long start = System.nanoTime();
-    list.add(0, 100);
+    for(int i =0; i < 1000; i++){
+    list.add(0, 100);}
+
     long end = System.nanoTime();
 
     // 3. Return time
     return end - start;
 }
 
-    public static void main(String[] args) {
-        long total = 0;
-        int n = 10000;
-                timeInsertBegin(new ArrayList<>(), n);
 
-        for(int run = 0; run < 10; run++){
-            total += timeInsertBegin(new ArrayList<>(), n);
+  static List<Integer> newList(String name) {
+      if (name.equals("MyArrayList")) {
+          return new MyArrayList<>();
+      } else if (name.equals("MyLinkedList")) {
+          return new MyLinkedList<>();
+      } else if (name.equals("ArrayList")) {
+          return new ArrayList<>();
+      } else {
+          return new LinkedList<>();
+      }
+  }
+  static long average(String name, int n) {
+      timeInsertBegin(newList(name), n);            // warm-up
+      long total = 0;
+      for (int run = 0; run < 10; run++) {
+        
+          total += timeInsertBegin(newList(name), n);   // fresh list each run
+      }
+      return total / 10;
+  }
+
+    public static void main(String[] args) {
+        int n = 10000;
+        String[] names = {"MyArrayList", "MyLinkedList", "ArrayList", "LinkedList"};
+        for (String name : names) {
+      System.out.println(name + " avg: " + average(name, n));
         }
-          System.out.println("MyArrayList avg: " + total /10); 
-        System.out.println("MyArrayList:  " + timeInsertBegin(new MyArrayList<>(), n));
-        System.out.println("MyLinkedList: " + timeInsertBegin(new MyLinkedList<>(), n));
-        System.out.println("ArrayList:    " + timeInsertBegin(new ArrayList<>(), n));
-        System.out.println("LinkedList:   " + timeInsertBegin(new LinkedList<>(), n));
+
     }
 }
