@@ -1,3 +1,4 @@
+
 import java.util.*;
 
 public class Experiment {
@@ -80,6 +81,17 @@ public class Experiment {
         return end - start;
     }
 
+    // TODO (Garrett) 1: write timeTraverse(List<Integer> list, int n)
+    //   - Same shape as the methods above: fill loop (to n), start, ..., end, return end - start.
+    //   - Between start and end: NO 1000 loop. Visit every item once with a for-each loop:
+    //       long sum = 0;  for (int x : list) { sum += x; }
+    //     (sum makes Java really read each item, so the loop can't be skipped)
+    //
+    // TODO (Garrett) 2: write timeRandomAccess(List<Integer> list, int n)
+    //   - Same shape: fill loop (to n), start, ..., end, return end - start.
+    //   - Before start: make a Random with a fixed seed, e.g. new Random(42), so every list gets the same indexes.
+    //   - Between start and end: 100 lookups, each list.get(random index from 0 to list.size() - 1). Add each to a sum.
+
     static long timeOp(String Op, List<Integer> list, int n) {
         if (Op.equals("insertBegin")) {
             return timeInsertBegin(list, n);
@@ -93,6 +105,9 @@ public class Experiment {
             return timeDeleteMiddle(list, n);
         } else if (Op.equals("deleteEnd")) {
             return timeDeleteEnd(list, n);
+        // TODO (Garrett) 3: add two more else-if branches here:
+        //   "traverse" -> timeTraverse(list, n)    "randomAccess" -> timeRandomAccess(list, n)
+        //   Spell the names exactly like this (case matters; a typo hits the throw below).
         } else {
             throw new IllegalArgumentException("unknown op: " + Op);
         }
@@ -122,8 +137,12 @@ public class Experiment {
     public static void main(String[] args) {
         int n = 10000;
         String[] names = {"MyArrayList", "MyLinkedList", "ArrayList", "LinkedList"};
+        // TODO (Garrett) 4: add "traverse" and "randomAccess" to the end of this array.
+        // TODO (Jet): put op in the println below: op + " " + name + " avg: " + ...
+        String [] ops = {"insertBegin", "insertEnd", "insertMiddle", "deleteBegin", "deleteMiddle", "deleteEnd"};
+        for(String op: ops){
         for (String name : names) {
-            System.out.println(name + " avg: " + average(name, "deleteBegin", n));
-        }
+            System.out.println(name + " avg: " + average(name, op, n));
+        }}
     }
 }
