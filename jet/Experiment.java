@@ -25,7 +25,14 @@ static long timeInsertEnd(List<Integer> list, int n) {
 
     return end - start;
 }
-
+    static long timeOp(String Op, List<Integer> list, int n){
+    if(Op.equals("insertBegin")){
+        return  timeInsertBegin(list, n);
+    }
+    else{
+        return  timeInsertEnd(list, n);
+    }
+  }
 
   static List<Integer> newList(String name) {
       if (name.equals("MyArrayList")) {
@@ -38,22 +45,22 @@ static long timeInsertEnd(List<Integer> list, int n) {
           return new LinkedList<>();
       }
   }
-  static long average(String name, int n) {
-      //timeInsertBegin(newList(name), n);
-      timeInsertEnd(newList(name), n);            // warm-up
+  static long average(String name, String op,int n) {
+    timeOp(op, newList(name), n);
       long total = 0;
       for (int run = 0; run < 10; run++) {
-        
-          total += timeInsertEnd(newList(name), n);   // fresh list each run
+          total +=   timeOp(op, newList(name), n);   // fresh list each run
       }
       return total / 10;
   }
+
+
 
     public static void main(String[] args) {
         int n = 10000;
         String[] names = {"MyArrayList", "MyLinkedList", "ArrayList", "LinkedList"};
         for (String name : names) {
-      System.out.println(name + " avg: " + average(name, n));
+      System.out.println(name + " avg: " + average(name,"insertBegin", n));
         }
 
     }
