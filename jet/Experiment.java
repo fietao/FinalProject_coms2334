@@ -4,18 +4,25 @@
 
 
 static long timeInsertBegin(List<Integer> list, int n) {
-    for (int i = 0; i < n; i++) {
-        list.add(i);
-    }
-
-    // 2. Time one insert at index 0
+     for (int i = 0; i < n; i++) {
+        list.add(i);}
     long start = System.nanoTime();
     for(int i =0; i < 1000; i++){
     list.add(0, 100);}
+    long end = System.nanoTime();
+   
+    return end - start;
+}
 
+static long timeInsertEnd(List<Integer> list, int n) {
+    for (int i = 0; i < n; i++) {
+        list.add(i);
+    }
+    long start = System.nanoTime();
+    for(int i =0; i < 1000; i++){
+    list.add( 100);}
     long end = System.nanoTime();
 
-    // 3. Return time
     return end - start;
 }
 
@@ -32,11 +39,12 @@ static long timeInsertBegin(List<Integer> list, int n) {
       }
   }
   static long average(String name, int n) {
-      timeInsertBegin(newList(name), n);            // warm-up
+      //timeInsertBegin(newList(name), n);
+      timeInsertEnd(newList(name), n);            // warm-up
       long total = 0;
       for (int run = 0; run < 10; run++) {
         
-          total += timeInsertBegin(newList(name), n);   // fresh list each run
+          total += timeInsertEnd(newList(name), n);   // fresh list each run
       }
       return total / 10;
   }
