@@ -2,6 +2,8 @@
     public class MyLinkedListTest {
     public static void main(String[] args) {
         MyLinkedList<String> list = new MyLinkedList<>();
+        MyArrayList<String> array = new MyArrayList<>();
+        
 
         System.out.println("Empty: " + list);           // []
         System.out.println("Size: " + list.size());     // 0
