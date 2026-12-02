@@ -14,5 +14,5 @@ out/
 .DS_Store
 Thumbs.db
 
-# Markdown stays local (not pushed)
+# Markdown stays local
 *.md
